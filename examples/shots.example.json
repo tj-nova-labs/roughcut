@@ -1,0 +1,15 @@
+{
+  "fps": 24,
+  "shots": [
+    {"id": "1", "video": "shots/01.mp4", "scene": "kitchen", "note": "Mei pours tea at the window.",
+     "dialogue": [{"speaker": "MEI", "line": "You're up early."}]},
+    {"id": "2", "video": "shots/02.mp4", "scene": "kitchen", "note": "Jun at the table, rain on the glass.",
+     "dialogue": [{"speaker": "JUN", "line": "Couldn't sleep. The rain kept going all night."}]},
+    {"id": "3", "video": "shots/03.mp4", "scene": "street", "note": "Wide: the street in the rain, nobody out."},
+    {"id": "4", "video": "shots/04.mp4", "audio": "shots/04.wav", "scene": "street",
+     "note": "The next morning, the street is dry.",
+     "dialogue": [{"speaker": "MEI", "line": "Told you it would stop."}],
+     "speech": [[1.2, 2.9]],
+     "trim": {"vin": 0.5, "ain_min": 0.6}}
+  ]
+}

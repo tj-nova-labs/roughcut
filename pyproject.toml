@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roughcut"
+version = "0.1.0"
+description = "Turn a folder of AI-generated shots into a finished cut: dialogue-safe trims, J/L cuts, sound crossfades, music ducking, -14 LUFS mastering and a QC report. ffmpeg only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "TJ Nova Labs contributors"}]
+keywords = ["ai-video", "video-editing", "ffmpeg", "j-cut", "l-cut", "loudness", "ebu-r128", "edl", "veo", "kling", "sora", "text-to-video"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Multimedia :: Video :: Non-Linear Editor",
+  "Topic :: Multimedia :: Sound/Audio :: Mixers",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+vad = ["silero-vad>=5", "torch"]
+listen = ["faster-whisper>=1.0"]
+color = ["numpy>=1.21"]
+all = ["silero-vad>=5", "torch", "faster-whisper>=1.0", "numpy>=1.21"]
+
+[project.urls]
+Homepage = "https://github.com/tj-nova-labs/roughcut"
+Source = "https://github.com/tj-nova-labs/roughcut"
+Issues = "https://github.com/tj-nova-labs/roughcut/issues"
+
+[project.scripts]
+roughcut = "roughcut.cli:main"
+
+[tool.setuptools]
+packages = ["roughcut"]
+
+[tool.setuptools.package-data]
+roughcut = ["rules/*.md"]
