@@ -9,24 +9,12 @@
 ## Quick start
 
 ```bash
-pip install git+https://github.com/tj-nova-labs/roughcut     # Python 3.9+, ffmpeg on PATH
-roughcut demo demo                                          # 4 synthetic shots, 2 scenes, a time jump
+# Python 3.9+ and ffmpeg on PATH
+pip install git+https://github.com/tj-nova-labs/roughcut
+
+# a sample project: 4 synthetic shots, 2 scenes, a time jump
+roughcut demo demo
 roughcut make demo/shots.json -o demo/out
-```
-
-```text
-shot  scene        cut in         picture (src s)   sound (src s)     on film
-1     kitchen      start            0.17 - 3.29       0.17 - 3.38       0.00 - 3.12
-2     kitchen      same scene       0.17 - 3.71       0.08 - 4.10       3.12 - 6.67   L cut: line runs over the next cut
-3     street       new space J      0.33 - 3.88       0.00 - 4.03       6.67 - 10.21
-4     street       time jump J      0.67 - 4.42       0.00 - 4.42      10.21 - 13.96
-total 13.96 s at 24 fps
-
-  ok    integrated loudness        -14.1 LUFS                         expect -14 +/- 1
-  ok    true peak                  -2.0 dBTP                          expect <= -1.0
-  ok    black frames               none                               expect none outside the fades
-  ok    cuts on the planned frame  3/3 detected, worst 0.0 frames     expect <= 1 frame
-QC passed
 ```
 
 <p align="center"><img src="docs/demo.gif" alt="roughcut make: edit decisions for four shots, then the QC report" width="100%"></p>
@@ -95,7 +83,7 @@ Everything lands in `edl.json`. Edit it by hand and run `roughcut render edl.jso
 
 ## Commands
 
-| | |
+| Command | What it does |
 |---|---|
 | `roughcut demo DIR` | sample project, no AI footage needed (uses `say` / espeak for voices when present) |
 | `roughcut make shots.json -o OUT` | plan, render, QC and timeline in one step (`--music`, `--color-match`, `--encoder h264_nvenc`) |
